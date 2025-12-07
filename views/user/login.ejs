@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+
+<!-- belle/login.html   11 Nov 2019 12:22:27 GMT -->
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>men's made</title>
+  <meta name="description" content="description">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="user_assets/images/favicon.png" />
+  <!-- Plugins CSS -->
+  <link rel="stylesheet" href="user_assets/css/plugins.css">
+  <!-- Bootstap CSS -->
+  <link rel="stylesheet" href="user_assets/css/bootstrap.min.css">
+  <!-- Main Style CSS -->
+  <link rel="stylesheet" href="user_assets/css/style.css">
+  <link rel="stylesheet" href="user_assets/css/responsive.css">
+  <script type="module" src="https://www.gstatic.com/firebasejs/9.1.0/firebase-app.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/9.1.0/firebase-auth.js"></script>
+
+</head>
+
+<body class="page-template belle">
+  <div class="pageWrapper">
+    <!--Search Form Drawer-->
+    <div class="search">
+      <div class="search__form">
+        <form class="search-bar__form" action="#">
+          <button class="go-btn search__button" type="submit"><i class="icon anm anm-search-l"></i></button>
+          <input class="search__input" type="search" name="q" value="" placeholder="Search entire store..."
+            aria-label="Search" autocomplete="off">
+        </form>
+        <button type="button" class="search-trigger close-btn"><i class="icon anm anm-times-l"></i></button>
+      </div>
+    </div>
+    <!--End Search Form Drawer-->
+    <!--Top Header-->
+    <div class="top-header">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-10 col-sm-8 col-md-5 col-lg-4">
+            <p class="phone-no"><i class="anm anm-phone-s"></i> +440 0(111) 044 833</p>
+          </div>
+          <div class="col-sm-4 col-md-4 col-lg-4 d-none d-lg-none d-md-block d-lg-block">
+            <div class="text-center">
+              <p class="top-header_middle-text"> Worldwide Express Shipping</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--End Top Header-->
+    <!--Header-->
+    <div class="header-wrap animated d-flex">
+      <div class="container-fluid">
+        <div class="row align-items-center">
+          <!--Desktop Logo-->
+          <div class="logo col-md-2 col-lg-2 d-none d-lg-block">
+            <a href="index.html">
+              <img src="user_assets/images/website3.png" alt="Belle Multipurpose Html Template"
+                title="Belle Multipurpose Html Template" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--End Header-->
+    <div id="page-content">
+      <!--Page Title-->
+      <div class="page section-header text-center">
+        <div class="page-title">
+          <div class="wrapper">
+            <h1 class="page-width">Login</h1>
+          </div>
+        </div>
+      </div>
+      <!--End Page Title-->
+
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-sm-12 col-md-6 col-lg-6 main-col offset-md-3">
+            <div class="mb-4">
+              <form method="post" action="/loginverify" id="CustomerLoginForm" accept-charset="UTF-8"
+                class="contact-form">
+                <div class="row">
+                  <% if(typeof message !=='undefined' ){ %>
+                    <h4 id="errormsm" style="color: red;">
+                      <%= message %>
+                    </h4>
+                    <% } %>
+                      <div class="col-12 col-sm-12 col-md-12 col-lg-12">
+                        <div class="form-group">
+                          <label for="CustomerEmail">Email</label>
+                          <input type="email" name="Customeremail" placeholder="" id="CustomerEmail" class=""
+                            autocorrect="off" autocapitalize="off" autofocus="">
+                        </div>
+                      </div>
+                      <div class="col-12 col-sm-12 col-md-12 col-lg-12">
+                        <div class="form-group">
+                          <label for="CustomerPassword">Password</label>
+                          <input type="password" value="" name="Customerpassword" placeholder="" id="CustomerPassword"
+                            class="">
+                        </div>
+                      </div>
+                </div>
+                <div class="row">
+                  <div class="text-center col-12 col-sm-12 col-md-12 col-lg-12">
+                    <input type="submit" class="btn mb-3" value="Sign In" id="submitButton">
+                    <div id="errorMessages" style="color: red; display: none;"></div>
+                    <p class="mb-4">
+                      <a href="/forgotpassword" id="RecoverPassword">Forgot your password?</a> &nbsp; | &nbsp;
+                      <a href="/signup" id="customer_register_link">Create account</a>
+                    <p class="text-center small text-muted mb-15">or sign in with</p>
+              </form>
+              <div class="d-grid gap-3 mb-4">
+                <a id="google" class="btn w-100 btn-light font-sm" style="background-color: white;color: #000;">
+                  <svg aria-hidden="true" class="icon-svg" width="20" height="20" viewBox="0 0 20 20">
+                    <path
+                      d="M16.51 8H8.98v3h4.3c-.18 1-.74 1.48-1.6 2.04v2.01h2.6a7.8 7.8 0 002.38-5.88c0-.57-.05-.66-.15-1.18z"
+                      fill="#4285F4"></path>
+                    <path d="M8.98 17c2.16 0 3.97-.72 5.3-1.94l-2.6-2a4.8 4.8 0 01-7.18-2.54H1.83v2.07A8 8 0 008.98 17z"
+                      fill="#34A853"></path>
+                    <path d="M4.5 10.52a4.8 4.8 0 010-3.04V5.41H1.83a8 8 0 000 7.18l2.67-2.07z" fill="#FBBC05"></path>
+                    <path
+                      d="M8.98 4.18c1.17 0 2.23.4 3.06 1.2l2.3-2.3A8 8 0 001.83 5.4L4.5 7.49a4.77 4.77 0 014.48-3.3z"
+                      fill="#EA4335"></path>
+                  </svg> Sign in using Google
+                </a>
+              </div>
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </div>
+  <!--End Body Content-->
+
+  <!--Footer-->
+  <footer id="footer">
+    <div class="newsletter-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-sm-12 col-md-12 col-lg-7 w-100 d-flex justify-content-start align-items-center">
+            <div class="display-table">
+              <div class="display-table-cell footer-newsletter">
+                <div class="section-header text-center">
+                  <label class="h2"><span>sign up for </span>newsletter</label>
+                </div>
+                <form action="#" method="post">
+                  <div class="input-group">
+                    <input type="email" class="input-group__field newsletter__input" name="EMAIL" value=""
+                      placeholder="Email address" required="">
+                    <span class="input-group__btn">
+                      <button type="submit" class="btn newsletter__submit" name="commit" id="Subscribe"><span
+                          class="newsletter__submit-text--large">Subscribe</span></button>
+                    </span>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-12 col-md-12 col-lg-5 d-flex justify-content-end align-items-center">
+            <div class="footer-social">
+              <ul class="list--inline site-footer__social-icons social-icons">
+                <li><a class="social-icons__link" href="#" target="_blank"
+                    title="Belle Multipurpose Bootstrap 4 Template on Facebook"><i class="icon icon-facebook"></i></a>
+                </li>
+                <li><a class="social-icons__link" href="#" target="_blank"
+                    title="Belle Multipurpose Bootstrap 4 Template on Twitter"><i class="icon icon-twitter"></i> <span
+                      class="icon__fallback-text">Twitter</span></a></li>
+                <li><a class="social-icons__link" href="#" target="_blank"
+                    title="Belle Multipurpose Bootstrap 4 Template on Pinterest"><i class="icon icon-pinterest"></i>
+                    <span class="icon__fallback-text">Pinterest</span></a></li>
+                <li><a class="social-icons__link" href="#" target="_blank"
+                    title="Belle Multipurpose Bootstrap 4 Template on Instagram"><i class="icon icon-instagram"></i>
+                    <span class="icon__fallback-text">Instagram</span></a></li>
+                <li><a class="social-icons__link" href="#" target="_blank"
+                    title="Belle Multipurpose Bootstrap 4 Template on Tumblr"><i class="icon icon-tumblr-alt"></i>
+                    <span class="icon__fallback-text">Tumblr</span></a></li>
+                <li><a class="social-icons__link" href="#" target="_blank"
+                    title="Belle Multipurpose Bootstrap 4 Template on YouTube"><i class="icon icon-youtube"></i> <span
+                      class="icon__fallback-text">YouTube</span></a></li>
+                <li><a class="social-icons__link" href="#" target="_blank"
+                    title="Belle Multipurpose Bootstrap 4 Template on Vimeo"><i class="icon icon-vimeo-alt"></i> <span
+                      class="icon__fallback-text">Vimeo</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer">
+      <div class="container">
+        <!--Footer Links-->
+        <div class="footer-top">
+          <div class="row">
+            <div class="col-12 col-sm-12 col-md-3 col-lg-3 footer-links">
+              <h4 class="h4">Quick Shop</h4>
+              <ul>
+                <li><a href="#">Women</a></li>
+                <li><a href="#">Men</a></li>
+                <li><a href="#">Kids</a></li>
+                <li><a href="#">Sportswear</a></li>
+                <li><a href="#">Sale</a></li>
+              </ul>
+            </div>
+            <div class="col-12 col-sm-12 col-md-3 col-lg-3 footer-links">
+              <h4 class="h4">Informations</h4>
+              <ul>
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Privacy policy</a></li>
+                <li><a href="#">Terms &amp; condition</a></li>
+                <li><a href="#">My Account</a></li>
+              </ul>
+            </div>
+            <div class="col-12 col-sm-12 col-md-3 col-lg-3 footer-links">
+              <h4 class="h4">Customer Services</h4>
+              <ul>
+                <li><a href="#">Request Personal Data</a></li>
+                <li><a href="#">FAQ's</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Orders and Returns</a></li>
+                <li><a href="#">Support Center</a></li>
+              </ul>
+            </div>
+            <div class="col-12 col-sm-12 col-md-3 col-lg-3 contact-box">
+              <h4 class="h4">Contact Us</h4>
+              <ul class="addressFooter">
+                <li><i class="icon anm anm-map-marker-al"></i>
+                  <p>55 Gallaxy Enque,<br>2568 steet, 23568 NY</p>
+                </li>
+                <li class="phone"><i class="icon anm anm-phone-s"></i>
+                  <p>(440) 000 000 0000</p>
+                </li>
+                <li class="email"><i class="icon anm anm-envelope-l"></i>
+                  <p>sales@yousite.com</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!--End Footer Links-->
+        <hr>
+        <div class="footer-bottom">
+          <div class="row">
+            <!--Footer Copyright-->
+            <div
+              class="col-12 col-sm-12 col-md-6 col-lg-6 order-1 order-md-0 order-lg-0 order-sm-1 copyright text-sm-center text-md-left text-lg-left">
+              <span></span> <a href="templateshub.net">Templates Hub</a>
+            </div>
+            <!--End Footer Copyright-->
+            <!--Footer Payment Icon-->
+            <div
+              class="col-12 col-sm-12 col-md-6 col-lg-6 order-0 order-md-1 order-lg-1 order-sm-0 payment-icons text-right text-md-center">
+              <ul class="payment-icons list--inline">
+                <li><i class="icon fa fa-cc-visa" aria-hidden="true"></i></li>
+                <li><i class="icon fa fa-cc-mastercard" aria-hidden="true"></i></li>
+                <li><i class="icon fa fa-cc-discover" aria-hidden="true"></i></li>
+                <li><i class="icon fa fa-cc-paypal" aria-hidden="true"></i></li>
+                <li><i class="icon fa fa-cc-amex" aria-hidden="true"></i></li>
+                <li><i class="icon fa fa-credit-card" aria-hidden="true"></i></li>
+              </ul>
+            </div>
+            <!--End Footer Payment Icon-->
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!--End Footer-->
+  <!--Scoll Top-->
+  <span id="site-scroll"><i class="icon anm anm-angle-up-r"></i></span>
+  <!--End Scoll Top-->
+
+  <!-- Including Jquery -->
+  <script src="user_assets/js/vendor/jquery-3.3.1.min.js"></script>
+  <script src="user_assets/js/vendor/jquery.cookie.js"></script>
+  <script src="user_assets/js/vendor/modernizr-3.6.0.min.js"></script>
+  <script src="user_assets/js/vendor/wow.min.js"></script>
+  <!-- Including Javascript -->
+  <script src="user_assets/js/bootstrap.min.js"></script>
+  <script src="user_assets/js/plugins.js"></script>
+  <script src="user_assets/js/popper.min.js"></script>
+  <script src="user_assets/js/lazysizes.js"></script>
+  <script src="user_assets/js/main.js"></script>
+
+  <script>
+    function hidemessage() {
+      const hidmess = document.getElementById('errormsm');
+      hidmess.style.display = "none";
+    }
+    setTimeout(hidemessage, 4000);
+  </script>
+  <script>
+    document.getElementById('CustomerLoginForm').addEventListener('submit', function (event) {
+      event.preventDefault(); // Prevent form submission
+
+      // Clear previous error messages
+      const errorMessagesDiv = document.getElementById('errorMessages');
+      errorMessagesDiv.innerHTML = '';
+      errorMessagesDiv.style.display = 'none';
+
+      // Get form values
+      const email = document.getElementById('CustomerEmail').value.trim();
+      const password = document.getElementById('CustomerPassword').value;
+
+      // Validation flags
+      let valid = true;
+      let errorMessage = '';
+
+      // Validate Email
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email || !emailPattern.test(email)) {
+        valid = false;
+        errorMessage += 'Valid email is required.<br>';
+      }
+
+      // Validate Password
+      if (!password) {
+        valid = false;
+        errorMessage += 'Password is required.<br>';
+      }
+
+      // Show errors or submit form
+      if (valid) {
+        this.submit(); // Submit the form if valid
+      } else {
+        errorMessagesDiv.innerHTML = errorMessage; // Show error messages
+        errorMessagesDiv.style.display = 'block'; // Make the error messages visible
+      }
+    });
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.1.0/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/9.1.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDnUzH-0GcI6TkkwEa5Kb35lnQy7wco7bc",
+      authDomain: "men-s-made.firebaseapp.com",
+      projectId: "men-s-made",
+      storageBucket: "men-s-made.appspot.com",
+      messagingSenderId: "172894483843",
+      appId: "1:172894483843:web:a5afd1c8b6be5979dc32b6",
+      measurementId: "G-M601FL1QKM"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    document.getElementById("google").addEventListener("click", (e) => {
+      e.preventDefault();
+      signInWithPopup(auth, provider)
+        .then(async (result) => {
+          try {
+            const userData = result.user; 
+            const response = await fetch('/googleSignIn', {
+              method: 'POST',
+              headers: {  
+                'Content-Type': 'application/json'  
+              },
+              body: JSON.stringify({ userData: userData })  
+            });
+            
+            if (response.ok) {
+              window.location.href = '/home';
+            }
+          } catch (error) {
+            console.error('Error during fetch:', error);
+          }
+        })
+        .catch((error) => {
+          console.error(error);
+        });
+    });
+  </script>
+
+  </div>
+</body>
+
+<!-- belle/login.html   11 Nov 2019 12:22:27 GMT -->
+
+</html>
