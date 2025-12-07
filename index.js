@@ -9,7 +9,7 @@ const bodyParser = require('body-parser');
 const session = require('express-session');
 
 const app = express();
-const PORT = 4200;
+const PORT = process.env.PORT || 4200;
 require('dotenv').config()
 app.use(nocache());
 
